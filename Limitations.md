@@ -13,7 +13,7 @@ We would like you and the community of .NET to understand the limitations of the
 
 The default support to this will never be implemented as RepoDb tend to sided the other scenario that is forcefully eliminating this use-case. When you do the push operations in RepoDb (i.e.: [Insert](https://repodb.net/operation/insert), [Delete](https://repodb.net/operation/delete), [Update](https://repodb.net/operation/update), [Merge](https://repodb.net/operation/merge) and etc), it uses the PK as the qualifiers.
 
-**Scenario 1 - Insert**
+### Scenario 1 - Insert
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
@@ -24,7 +24,7 @@ using (var connection = new SqlConnection(ConnectionString))
 
 Though the call above may insert the data in your database, but the return value will not be the value of the Composite Keys, instead, it will return the ID of that row, whether the ID column is an identity (or not). The value of the Composite Keys cannot be returned on this situation as we only expect a scalar value. This is also true for the other operations, specially for the [Bulk Operations](https://repodb.net/feature/bulkoperations).
 
-**Scenario 2 - Update**
+### Scenario 2 - Update
 
 Another example is for update operation, we tend to defaultly use the PK as the qualifier. See the code below
 
@@ -58,7 +58,7 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-**Scenario 3 - Delete**
+### Scenario 3 - Delete
 
 Same goes to the Update scenario, we use the PK as the default qualifier.
 
