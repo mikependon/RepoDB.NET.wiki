@@ -75,9 +75,9 @@ It is impossible to map the value if you have Composite Keys.
 
 ## Computed Columns
 
-Though the computed column is supported in all fluent-based GET operations (i.e.: [Query](https://repodb.net/operation/query), [QueryAll](https://repodb.net/operation/queryall), etc), but by default, it is not supported for all fluent-based PUSH (i.e.: [Insert](https://repodb.net/operation/insert), [Merge](https://repodb.net/operation/merge), [Update](https://repodb.net/operation/update), etc) operations. For you to understand the computed columns, we recommend that you visit this Microsoft [documentation](https://docs.microsoft.com/en-us/sql/relational-databases/tables/specify-computed-columns-in-a-table?view=sql-server-ver15).
+Though the computed column is supported in all fluent-based GET operations (i.e.: [Query](https://repodb.net/operation/query), [QueryAll](https://repodb.net/operation/queryall), etc), but by default, it is not supported for all fluent-based PUSH operations (i.e.: [Insert](https://repodb.net/operation/insert), [Merge](https://repodb.net/operation/merge), [Update](https://repodb.net/operation/update), etc). For you to understand the computed columns, we recommend that you visit this Microsoft [documentation](https://docs.microsoft.com/en-us/sql/relational-databases/tables/specify-computed-columns-in-a-table?view=sql-server-ver15).
 
-It is important to take note that all the non fluent-based methods like [Query(TableName)](https://repodb.net/operation/query#targetting-a-table) supports the Computed Columns.
+It is important to take note that all the non fluent-based methods like [Query(TableName)](https://repodb.net/operation/query#targetting-a-table) and [Insert(TableName)](https://repodb.net/operation/insert#targetting-a-table) supports the Computed Columns.
 
 RepoDb is dynamic enough on the property projection, but it does not eliminate the computed columns on its project. Historically, we have the IgnoreAttribute in placed but has been removed in response to the auto-projection capabilities. Of course, up until being pushed by the community to prove the commonality of this use-case, the support to this may not be delivered.
 
@@ -142,6 +142,44 @@ using (var connection = new SqlConnection(ConnectionString))
 ```
 
 Or, create a dedicated model for GET operations that has a computed column in it and a dedicated model for PUSH operations that has no computed column in it.
+
+```csharp
+public class Person
+{
+	public long Id { get; set; }
+	public string Name { get; set; }
+	public DateTime? DateOfBirth { get; set; }
+}
+
+[Table("[dbo].[Person]")]
+public class CompletePerson
+{
+	public long Id { get; set; }
+	public string Name { get; set; }
+	public DateTime? DateOfBirth { get; set; }
+	public int Age { get; set; }
+}
+```
+
+And do query like below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var people = connection.QueryAll<CompletePerson>();
+}
+```
+
+And insert like below.
+
+And do query like below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+	var id= connection.Insert<Person, long>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
+}
+```
 
 ## JOIN Query (Support)
 
