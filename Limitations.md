@@ -37,12 +37,12 @@ using (var connection = new SqlConnection(ConnectionString))
 
 In which, the 10045 is pointed to a single column in the DB, which is the PK.
 
-Therefore, the code below will behave unexpectedly if you have the Composite Keys in the Name and DateOfBirth columns.
+If you use the code below, it will behave unexpectedly if you have the Composite Keys in the Name and DateOfBirth columns.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
-    var affectedRows = connection.Update<Person>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01"), Address = "New York" });
+    var affectedRows = connection.Update<Person>(new Person { Id = 10045, Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01"), Address = "New York" });
 }
 ```
 
