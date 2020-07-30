@@ -75,7 +75,9 @@ It is impossible to map the value if you have Composite Keys.
 
 ## Computed Columns
 
-Though the computed column is supported in all GET operations (i.e.: [Query](https://repodb.net/operation/query), [QueryAll](https://repodb.net/operation/queryall), etc), but by default, it not supported for all fluent-based PUSH (i.e.: [Insert](https://repodb.net/operation/insert), [Merge](https://repodb.net/operation/merge), [Update](https://repodb.net/operation/update), etc) operations. For you to understand the computed columns, we recommend that you visit this Microsoft [documentation](https://docs.microsoft.com/en-us/sql/relational-databases/tables/specify-computed-columns-in-a-table?view=sql-server-ver15).
+Though the computed column is supported in all fluent-based GET operations (i.e.: [Query](https://repodb.net/operation/query), [QueryAll](https://repodb.net/operation/queryall), etc), but by default, it is not supported for all fluent-based PUSH (i.e.: [Insert](https://repodb.net/operation/insert), [Merge](https://repodb.net/operation/merge), [Update](https://repodb.net/operation/update), etc) operations. For you to understand the computed columns, we recommend that you visit this Microsoft [documentation](https://docs.microsoft.com/en-us/sql/relational-databases/tables/specify-computed-columns-in-a-table?view=sql-server-ver15).
+
+It is important to take note that all the non fluent-based methods like [Query(TableName)](https://repodb.net/operation/query#targetting-a-table) supports the Computed Columns.
 
 RepoDb is dynamic enough on the property projection, but it does not eliminate the computed columns on its project. Historically, we have the IgnoreAttribute in placed but has been removed in response to the auto-projection capabilities. Of course, up until being pushed by the community to prove the commonality of this use-case, the support to this may not be delivered.
 
