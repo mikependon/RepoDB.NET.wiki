@@ -5,9 +5,9 @@ We would like you and the community of .NET to understand the limitations of the
 **Disclaimer:** This page may not contain all the limitations as the other use-cases is not yet discovered. We will further update this page for any discoveries pertaining to the use-cases that cannot be supported (or impossible to support).
 
 ## Known Limitations
-- [Composite Keys](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/limitations.md#composite-keys)
-- [Computed Columns](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/limitations.md#computed-columns)
-- [JOIN Query (Support)](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/limitations.md#join-query)
+- [Composite Keys](#composite-keys)
+- [Computed Columns](#computed-columns)
+- [JOIN Query (Support)](#join-query)
 
 ## Composite Keys
 
