@@ -155,7 +155,7 @@ We recommend to use the targeted operation when doing a push, see the sample cod
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
-	var id= connection.Insert(ClassMappedNameCache.Get<Person>(), new { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
+	var id = connection.Insert(ClassMappedNameCache.Get<Person>(), new { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
 }
 ```
 
@@ -188,14 +188,12 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-And insert like below.
-
-And do query like below.
+And do insert like below.
 
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
-	var id= connection.Insert<Person, long>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
+	var id = connection.Insert<Person, long>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
 }
 ```
 
