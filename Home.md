@@ -33,12 +33,13 @@ In addition, RepoDb does support the different way-of-executions (the [atomic](h
 
 ## Important Attributes
 
-| Attributes            | Description                                                                                                                                                                                            |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Easy-To-Use**       | The operations were all implemented as extension methods of your IDbConnection object. For as long your connection is open, any operations can then be called against your database.                   |
-| **High Performant**   | RepoDb caches the already-generated compiled expressions for future reusabilities and executions. It understands your schema to create the most optimal compiled expression AOT.                       |
-| **Memory Efficient**  | RepoDb extracts and caches your object properties, execution contexts, object mappings and SQL statements. It is reusing them all throughout the process of transformations and executions.            |
-| **High Quality**      | RepoDb is a high-quality micro-ORM supported by 10K+ real-life Unit and Integration Tests. It is highly tested and is used by various critical systems that are running in the Production environment. |
+**Easy-to-use** - the operations were all implemented as extension methods of your IDbConnection object. For as long your connection is open, any operations can then be called against your database.
+
+**High performant** - it caches the already-generated compiled expressions for future reusabilities and executions. It understands your schema to create the most optimal compiled expression AOT.
+
+**Memory efficient** - it extracts and caches your object properties, execution contexts, object mappings and SQL statements. It is reusing them all throughout the process of transformations and executions.
+
+**High quality** - it is a high-quality micro-ORM supported by 10K+ real-life Unit and Integration Tests. It is highly tested and is used by various critical systems that are running in the Production environment.
 
 ## Library Limitations
 
