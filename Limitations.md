@@ -2,9 +2,7 @@
 
 We would like you and the community of .NET to understand the limitations of the library before you decide using it. RepoDb is a micro-ORM that has some advance features built to address the advance use-cases. But, it also has its own limitations that may not work in all use-cases.
 
-This page will also answer some of the FAQs towards this library.
-
-**Disclaimer:** This page may not contain all the limitations as the other use-cases is not yet discovered. We will further update this page for any discoveries pertaining to the unsupported use-cases.
+**Disclaimer:** This page may not contain all the limitations as the other use-cases is not yet discovered. We will further update this page for any discoveries pertaining to the use-cases that cannot be supported (or impossible to support).
 
 ## Known Limitations
 - [Composite Keys](https://github.com/mikependon/RepoDb/blob/master/RepoDb.Docs/limitations.md#composite-keys)
