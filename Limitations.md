@@ -24,7 +24,7 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-The return value is the ID of that row, whether the ID column is an identity (or not). The value of the Composite Keys cannot be returned on this situation. This is also true for the other operations, specially for the [Bulk Operations](https://repodb.net/feature/bulkoperations).
+Though the call above may insert the data in your database, but the return value will not be the value of the Composite Keys, instead, it will return the ID of that row, whether the ID column is an identity (or not). The value of the Composite Keys cannot be returned on this situation as we only expect a scalar value. This is also true for the other operations, specially for the [Bulk Operations](https://repodb.net/feature/bulkoperations).
 
 **Scenario 2 - Update**
 
@@ -48,6 +48,8 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
+**Alternative Solution**
+
 RepoDb will instead ask you to do it this way, targeting the Composite Keys as the qualifiers.
 
 ```csharp
@@ -69,7 +71,27 @@ using (var connection = new SqlConnection(ConnectionString))
 }
 ```
 
-It is impossible to map the value if you have Composite Keys.
+It is impossible to map the value of 10045 on the Composite Keys.
+
+**Alternative Solution**
+
+Simply do the expression-based or dynamic-based approach by targeting the Composite Keys.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+    var affectedRows = connection.Delete(e => e.Name == "John Doe" && e.DateOfBirth == DateTime.Parse("1970/01/01"));
+}
+```
+
+Or like below.
+
+```csharp
+using (var connection = new SqlConnection(ConnectionString))
+{
+    var affectedRows = connection.Delete(ClassMappedNameCache.Get<Person>(), new { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
+}
+```
 
 **Note**: There may be plenty of undiscovered scenarios that makes RepoDb unusable for the use-cases of having a table with Composite Keys.
 
@@ -126,7 +148,7 @@ But will fail in the push operation.
 ```csharp
 using (var connection = new SqlConnection(ConnectionString))
 {
-	var id= connection.Insert<Person, long>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
+	var id = connection.Insert<Person, long>(new Person { Name = "John Doe", DateOfBirth = DateTime.Parse("1970/01/01") });
 }
 ```
 
